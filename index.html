@@ -22,7 +22,8 @@
   /* Replace each .art box with: <img src="images/yourfile.webp" alt="describe it"> */
   .art, .grid img { width:100%; aspect-ratio:4/5; object-fit:cover; border:2px dashed var(--accent); display:grid; place-items:center; }
   .grid img { border:0; }
-  body { min-height:100vh; display:grid; place-items:center; }
+  body { position:fixed; inset:0; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  h1 { padding-right:.05em; }
   button { position:fixed; top:16px; right:16px; width:32px; height:32px; border-radius:50%; border:0; background:var(--ink); cursor:pointer; }
   .status { position:fixed; right:16px; bottom:16px; }
   .status span { animation:blink 1.2s infinite; }
