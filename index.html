@@ -40,7 +40,7 @@
       text.textContent = line.slice(0, ++i);
       if (i < line.length) {
         // small pause after "!" like game dialogue
-        timer = setTimeout(type, line[i - 1] === '!' ? 300 : 45);
+        timer = setTimeout(type, line[i - 1] === '!' ? 900 : 45);
       } else {
         timer = setTimeout(() => text.classList.remove('show'), 2500);
       }
