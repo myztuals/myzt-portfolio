@@ -1,1 +1,51 @@
-<!DOCTYPE html><html><head><link href="https://fonts.googleapis.com/css?family=TASA+Orbiter&display=swap" rel="stylesheet" /><link href="./css/main.css" rel="stylesheet" /><title>Document</title></head><body><div class="v1_3"><div class="v1_4"></div><span class="v1_5">showreel</span><span class="v1_6">works</span><span class="v1_7">contact</span><span class="v24_60">light mode</span><div class="v1_8"></div></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>myzt</title>
+<link href="https://fonts.googleapis.com/css2?family=TASA+Orbiter&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; }
+  body { display: grid; place-items: center; overflow: hidden; }
+  .wrap { position: relative; }
+  .icon { display: block; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .icon img { display: block; width: min(548px, 90vw, 65vh); aspect-ratio: 274 / 312; object-fit: cover; }
+  .text {
+    position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+    width: 90vw; text-align: center; color: #fff;
+    font: clamp(18px, 5vmin, 26px)/1.3 "TASA Orbiter", sans-serif;
+  }
+  .text { opacity: 0; transition: opacity .4s; }
+  .text.show { opacity: 1; animation: rise .4s; }
+  @keyframes rise { from { translate: 0 12px; } }
+  .credit { position: fixed; left: 0; right: 0; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); margin: 0; text-align: center; color: #fff; opacity: .6; font: 12px "TASA Orbiter", sans-serif; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="text" aria-live="polite"></div>
+    <button class="icon" aria-label="Say hi"><img src="./images/v1_8.png" alt=""></button>
+  </div>
+  <p class="credit">icon by oyb</p>
+<script>
+  const line = "hi! we aren't finished just yet.";
+  const text = document.querySelector('.text');
+  let timer;
+  document.querySelector('.icon').addEventListener('click', () => {
+    clearTimeout(timer);
+    text.classList.add('show');
+    let i = 0;
+    (function type() {
+      text.textContent = line.slice(0, ++i);
+      if (i < line.length) {
+        // small pause after "!" like game dialogue
+        timer = setTimeout(type, line[i - 1] === '!' ? 300 : 45);
+      } else {
+        timer = setTimeout(() => text.classList.remove('show'), 2500);
+      }
+    })();
+  });
+</script>
+</body>
+</html>
